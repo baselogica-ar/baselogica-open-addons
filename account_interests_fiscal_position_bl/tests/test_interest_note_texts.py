@@ -6,7 +6,7 @@ from odoo.tools import html2plaintext
 
 from odoo.addons.l10n_ar.tests.common import TestArCommon
 
-MODULE = "account_interests_texts_bl"
+MODULE = "account_interests_fiscal_position_bl"
 # the mark the interests module leaves on its notes, to find them
 MARK = "Interests Invoice"
 

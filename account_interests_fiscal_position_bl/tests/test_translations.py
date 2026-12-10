@@ -26,11 +26,13 @@ class TestTranslations(TransactionCase):
         module = self.env.ref(f"base.module_{MODULE}")
         self.assertEqual(
             module.with_context(lang="en_US").shortdesc,
-            "Interests with the Fiscal Position of the Overdue Invoice",
+            "Interest Notes: the Fiscal Position of the Overdue Invoice and the "
+            "Customer's Words",
         )
         self.assertEqual(
             module.with_context(lang="es_419").shortdesc,
-            "Intereses por mora con la posición fiscal de la factura vencida",
+            "Notas de intereses por mora: la posición fiscal de la factura vencida "
+            "y las palabras del cliente",
         )
 
     def test_every_text_in_spanish(self):

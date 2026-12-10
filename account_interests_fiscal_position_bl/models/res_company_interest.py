@@ -36,6 +36,12 @@ class ResCompanyInterest(models.Model):
             self.interest_product_id.taxes_id._filter_taxes_by_company(self.company_id)
         )
         vals["fiscal_position_id"] = position.id
+        # the period whose interest the note charges, and not the month of its date,
+        # which the Argentine localization fills in when the note is confirmed: its
+        # paper and the electronic invoice say this one
+        start, end = self._bl_period(to_date)
+        vals["l10n_ar_afip_service_start"] = start
+        vals["l10n_ar_afip_service_end"] = end
         # what the customer reads, in the customer's language, not in the one of the
         # user who runs the scheduled action
         rule = self.with_context(lang=partner.lang or self.env.user.lang)
@@ -66,8 +72,7 @@ class ResCompanyInterest(models.Model):
         rule has one; the rest, the rate of the rule, as the interests module computes
         them."""
         self.ensure_one()
-        start = to_date + self._calculate_date_deltas(self.rule_type, -self.interval)
-        end = to_date - relativedelta(days=1)
+        start, end = self._bl_period(to_date)
         per = {
             "daily": self.env._("per day"),
             "weekly": self.env._("per week"),
@@ -101,6 +106,14 @@ class ResCompanyInterest(models.Model):
             rate=self._bl_percent(rates.pop() if rates else self.rate),
             **period,
         )
+
+    def _bl_period(self, to_date):
+        """The first and the last day of the period the rule charges up to `to_date`,
+        as the interests module computes it: from one period before, to the day
+        before `to_date`."""
+        self.ensure_one()
+        start = to_date + self._calculate_date_deltas(self.rule_type, -self.interval)
+        return start, to_date - relativedelta(days=1)
 
     def _bl_percent(self, rate):
         """A rate of the rule, a fraction of four decimals (0.0218), as the customer

@@ -226,3 +226,29 @@ class TestInterestNoteTexts(TestArCommon):
         """An invoice with an origin of its own still gives it as its reference."""
         invoice = self._invoice(fields.Date.to_date("2026-11-14"), origin="S00042")
         self.assertIn("(with reference: S00042)", self._email(invoice))
+
+    def test_note_invoices_the_period_of_the_rule(self):
+        """The note invoices the period whose interest it charges, from 01/11 to 30/11,
+        and not the month of its own date: its paper and ARCA say that period."""
+        self._invoice(fields.Date.to_date("2026-11-14"))
+        note = self._note()
+        note.action_post()
+        self.assertEqual(
+            (note.l10n_ar_afip_service_start, note.l10n_ar_afip_service_end),
+            (fields.Date.to_date("2026-11-01"), fields.Date.to_date("2026-11-30")),
+        )
+
+    def test_late_payment_note_invoices_the_period_of_the_rule(self):
+        """A note of only a payment made late in the period invoices the period of the
+        rule too, and not the dates of the invoice paid late."""
+        self.rule.late_payment_interest = True
+        invoice = self._invoice(fields.Date.to_date("2026-11-10"))
+        self.env["account.payment.register"].with_context(
+            active_model="account.move", active_ids=invoice.ids
+        ).create({"payment_date": fields.Date.to_date("2026-11-20")})._create_payments()
+        note = self._note()
+        note.action_post()
+        self.assertEqual(
+            (note.l10n_ar_afip_service_start, note.l10n_ar_afip_service_end),
+            (fields.Date.to_date("2026-11-01"), fields.Date.to_date("2026-11-30")),
+        )

@@ -67,6 +67,9 @@ customer's language:
   the period, the invoices that fell due in it, or the payments made
   after their due date.
 - **The price, in cents**, as the amount the line charges.
+- **The invoiced period**: the one whose interest the note charges, and
+  not the month of the date of the note, on its paper and on the
+  electronic invoice.
 - **The paper and the email**: without the mark of the interests module
   as the origin or the reference of the note. The mark stays in the
   note, where the module and the filters of its rules use it; an invoice

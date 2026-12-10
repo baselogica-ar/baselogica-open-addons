@@ -8,7 +8,7 @@
     "customer's words: the period, the rate as a percentage and each line by what it "
     "charges, in cents, without the mark of the interests module on its paper and its "
     "email.",
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.1.1",
     "category": "Accounting/Accounting",
     "author": "Base Lógica",
     "website": "https://github.com/baselogica-ar/baselogica-open-addons",

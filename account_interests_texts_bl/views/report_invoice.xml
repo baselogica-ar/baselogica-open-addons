@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Base Lógica (baselogica.com)
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- the paper of an Argentine invoice, without the origin of the interest note:
+         the mark the interests module uses to find its notes, which says nothing to
+         the customer -->
+    <template id="report_invoice_document" inherit_id="l10n_ar.report_invoice_document">
+        <xpath expr="//t[@t-if='o.invoice_origin']" position="attributes">
+            <attribute
+                name="t-if"
+            >o.invoice_origin and o.invoice_origin != 'Interests Invoice'</attribute>
+        </xpath>
+    </template>
+</odoo>

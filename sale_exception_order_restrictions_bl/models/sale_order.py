@@ -18,8 +18,12 @@ class SaleOrder(models.Model):
     the order with the customer's form), except the expired quotation, a rule with a
     filter on "Expired", the native field; each company archives a rule or makes it
     blocking, and creates its own rules with a filter. The credit limit rule comes
-    archived. The portal and automated processes are not stopped by any rule: they
-    confirm with a note and an activity for the salesperson."""
+    archived, and so do the rules of the customer's data that Odoo does not require
+    to confirm (the salesperson and the industry of the form, the street and the
+    city of the delivery address and the delivery method of the form): each company
+    turns on the ones it wants filled in. The portal and automated processes are not
+    stopped by any rule: they confirm with a note and an activity for the
+    salesperson."""
 
     _inherit = "sale.order"
 
@@ -59,12 +63,7 @@ class SaleOrder(models.Model):
         A method where the customer collects the goods (a pickup) and a form without
         a method do not stop the order."""
         self.ensure_one()
-        shipping = self.with_company(self.company_id).partner_shipping_id
-        carrier = shipping.property_delivery_carrier_id.filtered("active") or (
-            shipping.commercial_partner_id.property_delivery_carrier_id.filtered(
-                "active"
-            )
-        )
+        carrier = self._bl_form_delivery_method()
         if (
             not carrier
             or not self.carrier_id
@@ -76,6 +75,77 @@ class SaleOrder(models.Model):
             "delivery method %(order)s in the order and %(form)s in the form",
             order=self.carrier_id.display_name,
             form=carrier.display_name,
+        )
+
+    def _bl_form_delivery_method(self):
+        """The delivery method "Add a shipping method" proposes: the one of the
+        delivery address or of its company, with the company of the order."""
+        self.ensure_one()
+        shipping = self.with_company(self.company_id).partner_shipping_id
+        return shipping.property_delivery_carrier_id.filtered("active") or (
+            shipping.commercial_partner_id.property_delivery_carrier_id.filtered(
+                "active"
+            )
+        )
+
+    def _bl_missing_salesperson(self):
+        """The customer without a salesperson in its form: neither the contact nor its
+        company, where Odoo takes it from for the order. The order always has one
+        (whoever enters it), but the form says who follows the customer."""
+        self.ensure_one()
+        customer = self.partner_id
+        if customer.user_id or customer.commercial_partner_id.user_id:
+            return False
+        return self.env._(
+            "no salesperson in the form of %(customer)s",
+            customer=customer.commercial_partner_id.display_name,
+        )
+
+    def _bl_missing_industry(self):
+        """The customer without an industry in its form: the one of its company, which
+        Odoo shares with its contacts."""
+        self.ensure_one()
+        customer = self.partner_id.commercial_partner_id
+        if customer.industry_id:
+            return False
+        return self.env._(
+            "no industry in the form of %(customer)s", customer=customer.display_name
+        )
+
+    def _bl_collects(self):
+        """The order the customer collects (its delivery method is a pickup): it needs
+        neither a delivery address nor a delivery method in the form."""
+        return bool(self.carrier_id.bl_customer_collects)
+
+    def _bl_missing_delivery_address(self):
+        """The order with goods whose delivery address lacks the street or the city."""
+        self.ensure_one()
+        shipping = self.partner_shipping_id
+        if (
+            not self._bl_has_goods()
+            or self._bl_collects()
+            or ((shipping.street or "").strip() and (shipping.city or "").strip())
+        ):
+            return False
+        return self.env._(
+            "no street or city in the delivery address %(address)s",
+            address=shipping.display_name,
+        )
+
+    def _bl_missing_form_delivery_method(self):
+        """The order with goods whose customer has no delivery method in its form,
+        neither the delivery address nor its company: Odoo proposes none, and the
+        order has no zone of its own."""
+        self.ensure_one()
+        if (
+            not self._bl_has_goods()
+            or self._bl_collects()
+            or self._bl_form_delivery_method()
+        ):
+            return False
+        return self.env._(
+            "no delivery method in the form of %(customer)s",
+            customer=self.partner_shipping_id.display_name,
         )
 
     def _bl_missing_purchase_order(self):
@@ -155,6 +225,12 @@ class SaleOrder(models.Model):
             ),
             "_bl_exception_fractional_quantity": self._bl_fractional_quantity,
             "_bl_exception_credit_limit": self._bl_credit_limit_exceeded,
+            "_bl_exception_salesperson": self._bl_missing_salesperson,
+            "_bl_exception_industry": self._bl_missing_industry,
+            "_bl_exception_delivery_address": self._bl_missing_delivery_address,
+            "_bl_exception_form_delivery_method": (
+                self._bl_missing_form_delivery_method
+            ),
         }
         texts = [check() for method, check in checks.items() if method in methods]
         # the filter rules each company creates, by their name
@@ -197,6 +273,18 @@ class SaleOrder(models.Model):
 
     def _bl_exception_credit_limit(self):
         return self.filtered(lambda order: order._bl_credit_limit_exceeded())
+
+    def _bl_exception_salesperson(self):
+        return self.filtered(lambda order: order._bl_missing_salesperson())
+
+    def _bl_exception_industry(self):
+        return self.filtered(lambda order: order._bl_missing_industry())
+
+    def _bl_exception_delivery_address(self):
+        return self.filtered(lambda order: order._bl_missing_delivery_address())
+
+    def _bl_exception_form_delivery_method(self):
+        return self.filtered(lambda order: order._bl_missing_form_delivery_method())
 
     def _action_cancel(self):
         """An order with quantities delivered or invoiced is not cancelled: Odoo

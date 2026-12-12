@@ -58,6 +58,13 @@ exceptions. Each restriction is a rule of the sale exception engine:
   credit limit, as the quotation warns (what the customer owes, its
   confirmed orders to invoice and this order). The company that wants to
   stop it turns the rule on.
+- **The customer's data**, off: the customer without a salesperson or
+  without an industry in its form; and, in an order with goods the
+  customer does not collect, the delivery address without street or
+  city, or the form without a delivery method. Odoo confirms without
+  them; the company that wants its forms complete turns on the ones it
+  needs, and the order stops when it is confirmed, never while it is a
+  draft.
 
 Besides:
 
@@ -95,6 +102,12 @@ Configuration
   Exception Rules, a Sales administrator turns on "Customer over its
   credit limit" with its Active toggle (the list shows the rules on and
   off).
+- To have the customers' forms filled in: in Sale Exception Rules, a
+  Sales administrator turns on, with their Active toggle, the ones the
+  company needs among "Customer without a salesperson", "Customer
+  without an industry", "Delivery address without street or city" and
+  "Customer without a delivery method". Each exception says what is
+  missing and where it is filled in.
 
 Usage
 =====

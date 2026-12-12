@@ -27,6 +27,11 @@ rule of the sale exception engine:
 - **Credit limit**, off: the order that takes the customer over its credit limit, as the
   quotation warns (what the customer owes, its confirmed orders to invoice and this
   order). The company that wants to stop it turns the rule on.
+- **The customer's data**, off: the customer without a salesperson or without an
+  industry in its form; and, in an order with goods the customer does not collect, the
+  delivery address without street or city, or the form without a delivery method. Odoo
+  confirms without them; the company that wants its forms complete turns on the ones it
+  needs, and the order stops when it is confirmed, never while it is a draft.
 
 Besides:
 

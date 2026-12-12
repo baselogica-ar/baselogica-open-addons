@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0+e-20261102\n"
+"Project-Id-Version: Odoo Server 20.0+e-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 01:44+0000\n"
-"PO-Revision-Date: 2026-11-10 01:44+0000\n"
+"POT-Creation-Date: 2026-12-12 16:18+0000\n"
+"PO-Revision-Date: 2026-12-12 16:18+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -84,6 +84,13 @@ msgid ""
 "  credit limit, as the quotation warns (what the customer owes, its\n"
 "  confirmed orders to invoice and this order). The company that wants to\n"
 "  stop it turns the rule on.\n"
+"- **The customer's data**, off: the customer without a salesperson or\n"
+"  without an industry in its form; and, in an order with goods the\n"
+"  customer does not collect, the delivery address without street or\n"
+"  city, or the form without a delivery method. Odoo confirms without\n"
+"  them; the company that wants its forms complete turns on the ones it\n"
+"  needs, and the order stops when it is confirmed, never while it is a\n"
+"  draft.\n"
 "\n"
 "Besides:\n"
 "\n"
@@ -121,6 +128,12 @@ msgid ""
 "  Exception Rules, a Sales administrator turns on \"Customer over its\n"
 "  credit limit\" with its Active toggle (the list shows the rules on and\n"
 "  off).\n"
+"- To have the customers' forms filled in: in Sale Exception Rules, a\n"
+"  Sales administrator turns on, with their Active toggle, the ones the\n"
+"  company needs among \"Customer without a salesperson\", \"Customer\n"
+"  without an industry\", \"Delivery address without street or city\" and\n"
+"  \"Customer without a delivery method\". Each exception says what is\n"
+"  missing and where it is filled in.\n"
 "\n"
 "Usage\n"
 "=====\n"
@@ -235,6 +248,24 @@ msgid "Customer over its credit limit"
 msgstr "El cliente supera su límite de crédito"
 
 #. module: sale_exception_order_restrictions_bl
+#: model:exception.rule,name:sale_exception_order_restrictions_bl.exception_rule_form_delivery_method
+#: model:ir.model.fields.selection,name:sale_exception_order_restrictions_bl.selection__exception_rule__method___bl_exception_form_delivery_method
+msgid "Customer without a delivery method"
+msgstr "La ficha del cliente no tiene método de entrega"
+
+#. module: sale_exception_order_restrictions_bl
+#: model:exception.rule,name:sale_exception_order_restrictions_bl.exception_rule_customer_salesperson
+#: model:ir.model.fields.selection,name:sale_exception_order_restrictions_bl.selection__exception_rule__method___bl_exception_salesperson
+msgid "Customer without a salesperson"
+msgstr "La ficha del cliente no tiene vendedor"
+
+#. module: sale_exception_order_restrictions_bl
+#: model:exception.rule,name:sale_exception_order_restrictions_bl.exception_rule_customer_industry
+#: model:ir.model.fields.selection,name:sale_exception_order_restrictions_bl.selection__exception_rule__method___bl_exception_industry
+msgid "Customer without an industry"
+msgstr "La ficha del cliente no tiene industria"
+
+#. module: sale_exception_order_restrictions_bl
 #: model:exception.rule,name:sale_exception_order_restrictions_bl.exception_rule_purchase_order
 #: model:ir.model.fields.selection,name:sale_exception_order_restrictions_bl.selection__exception_rule__method___bl_exception_purchase_order
 msgid "Customer's purchase order missing"
@@ -244,6 +275,12 @@ msgstr "Falta la orden de compra del cliente"
 #: model:ir.model,name:sale_exception_order_restrictions_bl.model_delivery_carrier
 msgid "Delivery Method"
 msgstr "Método de entrega"
+
+#. module: sale_exception_order_restrictions_bl
+#: model:exception.rule,name:sale_exception_order_restrictions_bl.exception_rule_delivery_address
+#: model:ir.model.fields.selection,name:sale_exception_order_restrictions_bl.selection__exception_rule__method___bl_exception_delivery_address
+msgid "Delivery address without street or city"
+msgstr "La dirección de entrega no tiene calle o ciudad"
 
 #. module: sale_exception_order_restrictions_bl
 #: model:exception.rule,name:sale_exception_order_restrictions_bl.exception_rule_delivery_method
@@ -374,6 +411,44 @@ msgstr ""
 "excepciones."
 
 #. module: sale_exception_order_restrictions_bl
+#: model:exception.rule,description:sale_exception_order_restrictions_bl.exception_rule_customer_industry
+msgid ""
+"The customer's form has no industry: choose it in Industry, in the Sales & "
+"Purchase tab of the customer's company, and confirm."
+msgstr ""
+"La ficha del cliente no tiene industria: elegila en Industria, en la pestaña"
+" Ventas y compras de la empresa del cliente, y confirmá."
+
+#. module: sale_exception_order_restrictions_bl
+#: model:exception.rule,description:sale_exception_order_restrictions_bl.exception_rule_customer_salesperson
+msgid ""
+"The customer's form has no salesperson: choose it in Salesperson, in the "
+"Sales & Purchase tab of the customer or of its company, and confirm."
+msgstr ""
+"La ficha del cliente no tiene vendedor: elegilo en Vendedor, en la pestaña "
+"Ventas y compras del cliente o de su empresa, y confirmá."
+
+#. module: sale_exception_order_restrictions_bl
+#: model:exception.rule,description:sale_exception_order_restrictions_bl.exception_rule_delivery_address
+msgid ""
+"The order carries goods and its delivery address lacks the street or the "
+"city: fill them in the contact of the delivery address, and confirm."
+msgstr ""
+"La orden lleva mercadería y a su dirección de entrega le falta la calle o la"
+" ciudad: completalas en el contacto de la dirección de entrega y confirmá."
+
+#. module: sale_exception_order_restrictions_bl
+#: model:exception.rule,description:sale_exception_order_restrictions_bl.exception_rule_form_delivery_method
+msgid ""
+"The order carries goods and the customer's form has no delivery method: "
+"choose it in Delivery Method, in the Sales & Purchase tab of the delivery "
+"address or of its company, and confirm."
+msgstr ""
+"La orden lleva mercadería y la ficha del cliente no tiene método de entrega:"
+" elegilo en Método de entrega, en la pestaña Ventas y compras de la "
+"dirección de entrega o de su empresa, y confirmá."
+
+#. module: sale_exception_order_restrictions_bl
 #: model:exception.rule,description:sale_exception_order_restrictions_bl.exception_rule_missing_delivery_method
 msgid "The order carries goods: choose its delivery method."
 msgstr "La orden lleva mercadería: elegí su método de entrega."
@@ -496,6 +571,30 @@ msgstr ""
 #: code:addons/sale_exception_order_restrictions_bl/models/sale_order.py:0
 msgid "no delivery method"
 msgstr "sin método de entrega"
+
+#. module: sale_exception_order_restrictions_bl
+#. odoo-python
+#: code:addons/sale_exception_order_restrictions_bl/models/sale_order.py:0
+msgid "no delivery method in the form of %(customer)s"
+msgstr "sin método de entrega en la ficha de %(customer)s"
+
+#. module: sale_exception_order_restrictions_bl
+#. odoo-python
+#: code:addons/sale_exception_order_restrictions_bl/models/sale_order.py:0
+msgid "no industry in the form of %(customer)s"
+msgstr "sin industria en la ficha de %(customer)s"
+
+#. module: sale_exception_order_restrictions_bl
+#. odoo-python
+#: code:addons/sale_exception_order_restrictions_bl/models/sale_order.py:0
+msgid "no salesperson in the form of %(customer)s"
+msgstr "sin vendedor en la ficha de %(customer)s"
+
+#. module: sale_exception_order_restrictions_bl
+#. odoo-python
+#: code:addons/sale_exception_order_restrictions_bl/models/sale_order.py:0
+msgid "no street or city in the delivery address %(address)s"
+msgstr "sin calle o ciudad en la dirección de entrega %(address)s"
 
 #. module: sale_exception_order_restrictions_bl
 #. odoo-python

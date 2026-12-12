@@ -81,6 +81,53 @@
         <field name="method">_bl_exception_credit_limit</field>
         <field name="active" eval="False" />
     </record>
+    <!-- The customer's data Odoo does not require to confirm: they come off, and the company that wants its salespeople
+         to fill in the forms turns on each one it needs. They stop at confirmation, not when the contact is created; a
+         draft (an order taken from a chat, an import) is not stopped. -->
+    <record id="exception_rule_customer_salesperson" model="exception.rule">
+        <field name="name">Customer without a salesperson</field>
+        <field
+            name="description"
+        >The customer's form has no salesperson: choose it in Salesperson, in the Sales &amp; Purchase tab of the customer or of its company, and confirm.</field>
+        <field name="sequence" eval="80" />
+        <field name="model">sale.order</field>
+        <field name="exception_type">by_method</field>
+        <field name="method">_bl_exception_salesperson</field>
+        <field name="active" eval="False" />
+    </record>
+    <record id="exception_rule_customer_industry" model="exception.rule">
+        <field name="name">Customer without an industry</field>
+        <field
+            name="description"
+        >The customer's form has no industry: choose it in Industry, in the Sales &amp; Purchase tab of the customer's company, and confirm.</field>
+        <field name="sequence" eval="81" />
+        <field name="model">sale.order</field>
+        <field name="exception_type">by_method</field>
+        <field name="method">_bl_exception_industry</field>
+        <field name="active" eval="False" />
+    </record>
+    <record id="exception_rule_delivery_address" model="exception.rule">
+        <field name="name">Delivery address without street or city</field>
+        <field
+            name="description"
+        >The order carries goods and its delivery address lacks the street or the city: fill them in the contact of the delivery address, and confirm.</field>
+        <field name="sequence" eval="82" />
+        <field name="model">sale.order</field>
+        <field name="exception_type">by_method</field>
+        <field name="method">_bl_exception_delivery_address</field>
+        <field name="active" eval="False" />
+    </record>
+    <record id="exception_rule_form_delivery_method" model="exception.rule">
+        <field name="name">Customer without a delivery method</field>
+        <field
+            name="description"
+        >The order carries goods and the customer's form has no delivery method: choose it in Delivery Method, in the Sales &amp; Purchase tab of the delivery address or of its company, and confirm.</field>
+        <field name="sequence" eval="83" />
+        <field name="model">sale.order</field>
+        <field name="exception_type">by_method</field>
+        <field name="method">_bl_exception_form_delivery_method</field>
+        <field name="active" eval="False" />
+    </record>
     <!-- The expired quotation: Odoo stops it in the portal ("This offer expired!"), not in the backend. A rule with a
          filter on its "Expired" field, without a method of its own. Duplicating it does not reprice it (Odoo copies the
          prices and only renews the expiration): "Update Prices", shown on the expired quotation, reprices it. -->

@@ -3,20 +3,20 @@
 from odoo import fields, models
 
 METHODS = [
-    ("_bl_exception_payment_term", "Payment terms other than the customer's"),
+    ("_bl_exception_payment_term", "Payment terms other than the form's"),
     (
         "_bl_exception_missing_delivery_method",
-        "Order with goods and no delivery method",
+        "Goods without delivery method",
     ),
-    ("_bl_exception_delivery_method", "Delivery method other than the customer's"),
-    ("_bl_exception_purchase_order", "Customer's purchase order missing"),
+    ("_bl_exception_delivery_method", "Delivery method other than the form's"),
+    ("_bl_exception_purchase_order", "Purchase order missing"),
     ("_bl_exception_urgent", "Urgent order"),
     ("_bl_exception_fractional_quantity", "Goods quantity with decimals"),
-    ("_bl_exception_credit_limit", "Customer over its credit limit"),
-    ("_bl_exception_salesperson", "Customer without a salesperson"),
-    ("_bl_exception_industry", "Customer without an industry"),
-    ("_bl_exception_delivery_address", "Delivery address without street or city"),
-    ("_bl_exception_form_delivery_method", "Customer without a delivery method"),
+    ("_bl_exception_credit_limit", "Credit limit exceeded"),
+    ("_bl_exception_salesperson", "Form without salesperson"),
+    ("_bl_exception_industry", "Form without industry"),
+    ("_bl_exception_delivery_address", "Delivery without street or city"),
+    ("_bl_exception_form_delivery_method", "Form without delivery method"),
 ]
 
 

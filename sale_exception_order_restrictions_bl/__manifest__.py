@@ -4,7 +4,7 @@
     "name": "Sale Exception Order Restrictions",
     "summary": "Sales orders that follow the customer's form: exception rules, locked "
     "confirmed orders and no cancelling of what was delivered or invoiced.",
-    "version": "20.0.1.5.0",
+    "version": "20.0.1.5.1",
     "category": "Sales/Sales",
     "author": "Base Lógica",
     "website": "https://github.com/baselogica-ar/baselogica-open-addons",
@@ -17,6 +17,7 @@
         "data/exception_rule_data.xml",
         "data/ir_filters_data.xml",
         "views/delivery_carrier_views.xml",
+        "views/exception_rule_views.xml",
         "views/res_partner_views.xml",
         "views/sale_order_views.xml",
     ],

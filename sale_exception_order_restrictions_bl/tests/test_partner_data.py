@@ -1,14 +1,34 @@
 # Copyright 2026 Base Lógica (baselogica.com)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+import importlib.util
+import pathlib
+
+from lxml import etree
+from psycopg2.extras import Json
+
 from odoo import Command
 from odoo.exceptions import UserError
 from odoo.tests import Form, TransactionCase, new_test_user, tagged
+from odoo.tools import SQL
+from odoo.tools.translate import PoFileReader
 
 SALESPERSON = "exception_rule_customer_salesperson"
 INDUSTRY = "exception_rule_customer_industry"
 ADDRESS = "exception_rule_delivery_address"
 DELIVERY_METHOD = "exception_rule_form_delivery_method"
 RULES = (SALESPERSON, INDUSTRY, ADDRESS, DELIVERY_METHOD)
+MODULE_PATH = pathlib.Path(__file__).resolve().parent.parent
+
+
+def _migration(version):
+    """The post-migration of that version, loaded as Odoo loads it on update."""
+    path = MODULE_PATH / "migrations" / version / "post-migration.py"
+    spec = importlib.util.spec_from_file_location(
+        f"sale_exception_restrictions_post_{version.replace('.', '_')}", path
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 @tagged("post_install", "-at_install")
@@ -207,3 +227,123 @@ class TestPartnerData(TransactionCase):
         self.assertIn("no salesperson in the form of", note.body)
         self.assertIn("no industry in the form of", note.body)
         self.assertEqual(order.activity_ids.user_id, self.salesman)
+
+    def _texts(self):
+        """The name and the description of each rule of the module, in English and in
+        Spanish, as the module ships them: {(xmlid, field): (English, Spanish)}."""
+        texts = {}
+        for entry in PoFileReader(str(MODULE_PATH / "i18n" / "es_419.po")):
+            if entry["type"] == "model" and entry["imd_model"] == "exception.rule":
+                field = entry["name"].split(",")[1]
+                texts[(entry["imd_name"], field)] = (entry["src"], entry["value"])
+        self.assertTrue({(xmlid, "name") for xmlid in RULES} <= set(texts))
+        return texts
+
+    def test_the_order_does_not_read_the_name_twice(self):
+        """The order shows each exception as "name: description": no rule of the module
+        begins its description with its name, in English or in Spanish."""
+        texts = self._texts()
+        for xmlid, field in sorted(texts):
+            if field != "description":
+                continue
+            name, description = texts[(xmlid, "name")], texts[(xmlid, "description")]
+            for lang, index in (("en_US", 0), ("es_419", 1)):
+                with self.subTest(xmlid, lang=lang):
+                    self.assertFalse(description[index].startswith(name[index]))
+
+    def test_the_names_are_short(self):
+        """The name says what stops the order, in a few words: the column of the main
+        exception and the lists show it whole."""
+        for (xmlid, field), texts in sorted(self._texts().items()):
+            if field != "name":
+                continue
+            for lang, text in zip(("en_US", "es_419"), texts, strict=True):
+                with self.subTest(xmlid, lang=lang):
+                    self.assertLessEqual(len(text), 40, text)
+
+    def test_the_name_column_is_read_whole(self):
+        """In the list of the rules and in the windows of the exception engine, the name
+        and the model keep a minimum width and wrap instead of being cut, for every
+        rule, also the ones each company creates."""
+        views = (
+            ("exception.rule", "base_exception.view_exception_rule_list", "list"),
+            (
+                "exception.rule.confirm",
+                "base_exception.view_exception_rule_confirm",
+                "form",
+            ),
+            (
+                "sale.exception.confirm",
+                "sale_exception.view_sale_exception_confirm",
+                "form",
+            ),
+        )
+        for model, xmlid, kind in views:
+            arch = etree.fromstring(
+                self.env[model].get_view(self.env.ref(xmlid).id, kind)["arch"]
+            )
+            columns = arch.xpath("//list/field[@name='name' or @name='model']")
+            self.assertTrue(columns, xmlid)
+            for column in columns:
+                with self.subTest(xmlid, field=column.get("name")):
+                    self.assertRegex(column.get("width") or "", r"^\[\d+\]$")
+                    self.assertIn("text-wrap", (column.get("class") or "").split())
+
+    def _stored(self, rule, field):
+        self.env.flush_all()
+        self.env.cr.execute(
+            SQL(
+                "SELECT %s FROM exception_rule WHERE id = %s",
+                SQL.identifier(field),
+                rule.id,
+            )
+        )
+        return self.env.cr.fetchone()[0]
+
+    def _set(self, field, texts, rule):
+        return SQL(
+            "UPDATE exception_rule SET %s = %s WHERE id = %s",
+            SQL.identifier(field),
+            Json(texts),
+            rule.id,
+        )
+
+    def test_the_update_changes_the_texts_only_where_the_company_did_not(self):
+        """The rules come once (noupdate): the update to 20.0.1.5.1 changes each name
+        and description, in each language, only where it is still the module's text
+        before; what a company changed stays. Running it again changes nothing."""
+        migration = _migration("20.0.1.5.1")
+        for xmlid, fields in migration.TEXTS.items():
+            rule = self._rule(xmlid).with_context(lang="en_US")
+            for field, languages in fields.items():
+                with self.subTest(xmlid, field=field):
+                    # what the module writes today is what the update leaves
+                    self.assertEqual(rule[field], languages["en_US"][1])
+        salesperson, industry = self._rule(SALESPERSON), self._rule(INDUSTRY)
+        texts = migration.TEXTS
+        changed = "Pedile la industria al vendedor del cliente."
+        self.env.flush_all()
+        for field in ("name", "description"):
+            before = {lang: pair[0] for lang, pair in texts[SALESPERSON][field].items()}
+            self.env.cr.execute(self._set(field, before, salesperson))
+            before = {lang: pair[0] for lang, pair in texts[INDUSTRY][field].items()}
+            if field == "description":
+                before["es_419"] = changed
+            self.env.cr.execute(self._set(field, before, industry))
+        self.env.invalidate_all()
+        for _time in range(2):
+            migration.migrate(self.env.cr, "20.0.1.5.0")
+        for field in ("name", "description"):
+            with self.subTest(field=field):
+                self.assertEqual(
+                    self._stored(salesperson, field),
+                    {lang: pair[1] for lang, pair in texts[SALESPERSON][field].items()},
+                )
+        self.assertEqual(
+            self._stored(industry, "name"),
+            {lang: pair[1] for lang, pair in texts[INDUSTRY]["name"].items()},
+        )
+        self.assertEqual(
+            self._stored(industry, "description"),
+            {"en_US": texts[INDUSTRY]["description"]["en_US"][1], "es_419": changed},
+        )

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Base Lógica (baselogica.com)
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- After the other changes to the report (a high priority): the columns they
+         find by their position are the ones of Odoo. -->
+    <template
+        id="report_pricelist_page"
+        inherit_id="product.report_pricelist_page"
+        priority="99"
+    >
+        <!-- The brand, next to the internal reference: a short column, as wide as its
+             longest brand, centered and never cut. -->
+        <xpath expr="//thead/tr/th[1]" position="after">
+            <th t-if="show_brand" class="px-2 text-center" style="width: 1%">Brand</th>
+        </xpath>
+        <xpath
+            expr="//tbody//td[@t-out=&quot;product['default_code'] or ''&quot;]"
+            position="before"
+        >
+            <td
+                t-if="show_brand"
+                class="text-nowrap px-2 text-center"
+                t-out="product['brand']"
+            />
+        </xpath>
+        <xpath
+            expr="//tbody//td[@t-out=&quot;variant['default_code'] or ''&quot;]"
+            position="before"
+        >
+            <td
+                t-if="show_brand"
+                class="text-nowrap px-2 text-center"
+                t-out="variant['brand']"
+            />
+        </xpath>
+    </template>
+</odoo>

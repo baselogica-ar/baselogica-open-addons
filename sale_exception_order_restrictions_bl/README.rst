@@ -22,61 +22,17 @@ Sale Exception Order Restrictions
 
 |badge1| |badge2| |badge3|
 
-Odoo confirms a sales order as it was typed: with payment terms or a
-delivery method other than the customer's, without the purchase order
-number the customer requires, with the old prices of an expired
-quotation, or with 1.5 units of a product counted in units. Each of
-those reaches the delivery, the invoice or the collection, and is found
-late. This module turns each check into a rule of the exception engine
-of the Odoo community (``sale_exception``), so the order stops before it
-is confirmed, and keeps confirmed orders from being changed or cancelled
-once goods left or were invoiced.
+This module adds rules to the sale exception engine (``sale_exception``)
+that stop the confirmation of a sales order when it differs from the
+customer's form, and restricts changes to confirmed orders:
 
-The sales order is not confirmed while something sets it apart from the
-customer's form, until it is fixed or a Sales administrator ignores its
-exceptions. Each restriction is a rule of the sale exception engine:
-
-- **Payment terms** other than the ones of the customer's form.
-- **Delivery method**: an order with goods and no delivery method, or
-  with another method than the one of its delivery address or its
-  company. A method where the customer collects the goods (a pickup) is
-  valid for any address.
-- **Customer's purchase order**: a customer marked "Purchase Order
-  Required" needs its number in the Customer Reference.
-- **Urgent order**, with the "Urgent" tag: a Sales administrator
-  confirms it.
-- **Quantity with decimals** of goods counted in units (the unit, a
-  dozen, a pack), like 1.5 units: nobody ignores it, the line is fixed.
-  Setting the precision of the quantities to whole numbers is not the
-  same: it rounds without warning.
-- **Expired quotation**: it is not confirmed with its old prices.
-  "Update Prices", shown only on the expired quotation, brings today's
-  prices with the same recalculation as changing the pricelist, today's
-  date and a new expiration, and leaves the total before and after in
-  the history.
-- **Credit limit**, off: the order that takes the customer over its
-  credit limit, as the quotation warns (what the customer owes, its
-  confirmed orders to invoice and this order). The company that wants to
-  stop it turns the rule on.
-- **The customer's data**, off: the customer without a salesperson or
-  without an industry in its form; and, in an order with goods the
-  customer does not collect, the delivery address without street or
-  city, or the form without a delivery method. Odoo confirms without
-  them; the company that wants its forms complete turns on the ones it
-  needs, and the order stops when it is confirmed, never while it is a
-  draft.
-
-Besides:
-
-- Only a Sales administrator ignores the exceptions or unlocks a
-  confirmed order, also through the API.
-- The portal and automated processes are not stopped by any rule: the
-  order is confirmed with the differences in its note and an activity
-  for its salesperson.
-- Confirmed orders are locked for everyone.
-- An order with quantities delivered or invoiced is not cancelled,
-  neither from the order nor from the list: it is undone with the return
-  and the credit note, and then it is cancelled.
+- Payment terms and delivery method other than the customer's.
+- The customer's purchase order number, when the customer requires it.
+- Expired quotations, with their old prices.
+- Decimal quantities of products counted in units.
+- Confirmed orders locked, and no cancelling of delivered or invoiced
+  orders.
+- Optional rules: credit limit and incomplete customer forms.
 
 **Table of contents**
 
@@ -86,40 +42,20 @@ Besides:
 Configuration
 =============
 
-- On each customer that works with purchase orders: Sales & Purchase →
-  Purchase Order Required (set on the company; its branches and
-  addresses follow it).
-- On each pickup delivery method: Customer Collects.
-- The rules, in Sales → Configuration → Sales Orders → Sale Exception
-  Rules: a Sales administrator turns off the ones not used with their
-  Active toggle (a company that sells goods counted in units in
-  fractions turns off "Quantity with decimals"); a Settings
-  administrator makes blocking the ones nobody may ignore, and creates
-  new rules with a filter.
-- To stop the orders over the credit limit: Accounting → Configuration →
-  Settings → Sales Credit Limit, with its Default Credit Limit, and each
-  customer's own limit in its form (Credit Limits); then, in Sale
-  Exception Rules, a Sales administrator turns on "Credit limit
-  exceeded" with its Active toggle (the list shows the rules on and
-  off).
-- To have the customers' forms filled in: in Sale Exception Rules, a
-  Sales administrator turns on, with their Active toggle, the ones the
-  company needs among "Form without salesperson", "Form without
-  industry", "Delivery without street or city" and "Form without
-  delivery method". Each exception says what is missing and where it is
-  filled in.
+- Customers that require a purchase order: Purchase Order Required, on
+  the company form.
+- Pickup delivery methods: Customer Collects.
+- Rules: Sales > Configuration > Sales Orders > Sale Exception Rules, to
+  activate, deactivate or block each one.
+- Credit limit: Accounting > Configuration > Settings > Sales Credit
+  Limit, then activate the "Credit limit exceeded" rule.
 
 Usage
 =====
 
-1. Confirm the order as usual.
-2. When it is stopped, the order shows each exception with what to fix:
-   fix it and confirm again.
-3. If the difference is right for this order only, a Sales administrator
-   confirms it with "Ignore Exceptions". A blocking rule, like a
-   quantity with decimals, is never ignored: the line is fixed.
-4. On an expired quotation, "Update Prices" brings today's prices before
-   confirming.
+Confirm the order as usual. When it is stopped, fix each exception it
+shows and confirm again; a Sales administrator can ignore the
+non-blocking ones. On an expired quotation, use Update Prices.
 
 |A sales order stopped by two exceptions|
 
@@ -128,18 +64,11 @@ Usage
 Known issues / Roadmap
 ======================
 
-- Only sales orders are checked: an invoice created directly in
-  Invoicing is not stopped.
-- The prices and discounts typed on the order are not checked against
-  the pricelist; only an expired quotation gets today's prices, with
-  "Update Prices".
-- The portal and automated processes, like an online payment, are not
-  stopped: the order is confirmed and the differences go to its note,
-  with an activity for its salesperson.
-- The credit limit rule is off by default: a company turns it on, and it
-  uses the native credit limits.
-- A delivered or invoiced order is undone with the return and the credit
-  note, by hand, before it can be cancelled.
+- Invoices created in Invoicing, the portal and automated confirmations
+  are not stopped.
+- Prices typed on the order are not checked against the pricelist.
+- A delivered or invoiced order is cancelled after its return and credit
+  note.
 
 Bug Tracker
 ===========

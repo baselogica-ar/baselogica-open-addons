@@ -3,11 +3,8 @@
 {
     "name": "Interest Notes: the Fiscal Position of the Overdue Invoice and the "
     "Customer's Words",
-    "summary": "The late payment interest note carries the VAT of the overdue invoices "
-    "it charges, not the one of the customer's form, and says what it charges in the "
-    "customer's words: the period, the rate as a percentage and each line by what it "
-    "charges, in cents, without the mark of the interests module on its paper and its "
-    "email.",
+    "summary": "Interest notes with the fiscal position of the overdue invoices and "
+    "customer texts",
     "version": "20.0.1.1.1",
     "category": "Accounting/Accounting",
     "author": "Base Lógica",

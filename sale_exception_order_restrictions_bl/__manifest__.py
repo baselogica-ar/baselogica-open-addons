@@ -2,8 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "Sale Exception Order Restrictions",
-    "summary": "Sales orders that follow the customer's form: exception rules, locked "
-    "confirmed orders and no cancelling of what was delivered or invoiced.",
+    "summary": "Sales order restrictions as sale exception rules",
     "version": "20.0.1.5.1",
     "category": "Sales/Sales",
     "author": "Base Lógica",

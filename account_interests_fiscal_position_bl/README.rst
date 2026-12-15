@@ -22,62 +22,16 @@ Interest Notes: the Fiscal Position of the Overdue Invoice and the Customer's Wo
 
 |badge1| |badge2| |badge3|
 
-The late payment interest of the Odoo community (``account_interests``)
-makes, each period, a debit note with the interest of what each customer
-owes. This module makes that note carry the VAT of the invoices it
-charges and speak to the customer who reads it.
+This module changes the interest notes of ``account_interests``:
 
-**The VAT of the invoices it charges.** The note takes its fiscal
-position, and with it its VAT, from the customer's form. When the form
-no longer says how the overdue invoices were made, the note goes out
-with another VAT: a customer that buys now without VAT and still owes an
-invoice made with VAT gets a note without VAT, and the other way round.
-The interest is part of the price of the sale paid late, so it carries
-the VAT of that sale:
-
-- **The fiscal position of the overdue invoices**: the note takes the
-  one of the invoices whose interest it charges (the ones still overdue
-  and, with late payment interest, the ones paid late in the period),
-  not the one of the customer's form.
-- **Several fiscal positions**: when the overdue invoices of a customer
-  in the same company have different ones, which normal work does not
-  make, the note takes the one of the largest part of the debt.
-- **The taxes, as on an invoice**: the taxes of the interest product,
-  mapped by that fiscal position. A branch without taxes of its own uses
-  the ones of its parent company, as Odoo does on its invoices: without
-  this module, the note of a branch goes out without taxes.
-
-**The customer's words.** What the customer reads on the note is written
-for the interests module: the note at the bottom gives the rate as a
-decimal ("0.0218"), always names the debt overdue in previous periods
-and in the last one, even when the note charges only one of them, and
-does it without accents; each line is named by an internal key ("Deuda
-último periodo"); the price of each line goes with all its decimals
-("879,266667"); and the paper shows "Interests Invoice" as the origin of
-the note, and its email as its reference: the mark the module uses to
-find its notes. This module writes the note for the customer, in the
-customer's language:
-
-- **The note at the bottom**: the period and the rate as a percentage,
-  per day, week, month or year as the rule repeats ("Late payment
-  interest from 11/01/2026 to 11/30/2026, at a rate of 2.18 % per
-  month"); with another rate for the debt overdue before the period,
-  both, each with what it charges.
-- **The lines**: each one by what it charges: the debt overdue before
-  the period, the invoices that fell due in it, or the payments made
-  after their due date.
-- **The price, in cents**, as the amount the line charges.
-- **The invoiced period**: the one whose interest the note charges, and
-  not the month of the date of the note, on its paper and on the
-  electronic invoice.
-- **The paper and the email**: without the mark of the interests module
-  as the origin or the reference of the note. The mark stays in the
-  note, where the module and the filters of its rules use it; an invoice
-  with an origin of its own still shows it.
-
-Nothing else changes: the amounts, the periods, the journal, the
-document type and the validation stay as the interests module makes
-them.
+- The note takes the fiscal position of the overdue invoices it charges
+  (the one of the largest part of the debt when they differ), not the
+  one of the customer's form.
+- Taxes are taken as on an invoice: a branch uses the ones of its parent
+  company.
+- The note is written for the customer: the period and the rate as a
+  percentage, each line by what it charges and its price in cents,
+  without the module's reference on the report and the email.
 
 **Table of contents**
 
@@ -87,36 +41,19 @@ them.
 Configuration
 =============
 
-None. The interests are configured as without this module, in Accounting
-→ Configuration → Interest Configuration: one rule per company, with its
-interest product and the taxes of that product. The texts of the note
-follow the language of the customer.
+No configuration: the interests are set up as usual, in Accounting >
+Configuration > Interest Configuration.
 
 Usage
 =====
 
-Nothing changes in the daily work: the scheduled action makes the
-interest notes as before, now with the VAT of the invoices they charge
-and written for the customer, and they are sent as any invoice. A rule
-without automatic validation leaves them in draft: check each one and
-confirm it.
+The scheduled action creates the interest notes as usual.
 
 Known issues / Roadmap
 ======================
 
-- One note per customer and company, with one fiscal position. When the
-  overdue invoices of a customer in the same company carry different
-  VAT, the note takes the fiscal position of the largest part of the
-  debt: before confirming it, split its line by VAT with the detail of
-  each invoice that the note leaves in its history.
-- One VAT rate per note, the one of the interest product: a company that
-  sells with two rates splits the line by rate before confirming the
-  note, as without this module.
-- The amounts, the periods and the document type are the ones of the
-  interests module.
-- The email leaves out the mark when the template of the company writes
-  it inside a parenthesis, as Odoo does ("with reference: ..."); a
-  template edited to write it another way shows it.
+- One fiscal position and one VAT rate per note: split the line by hand
+  when the overdue invoices carry different VAT.
 
 Bug Tracker
 ===========

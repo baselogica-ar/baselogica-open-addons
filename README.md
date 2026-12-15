@@ -16,8 +16,8 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[account_interests_fiscal_position_bl](account_interests_fiscal_position_bl/) | 20.0.1.1.1 |  | The late payment interest note carries the VAT of the overdue invoices it charges, not the one of the customer's form, and says what it charges in the customer's words: the period, the rate as a percentage and each line by what it charges, in cents, without the mark of the interests module on its paper and its email.
-[sale_exception_order_restrictions_bl](sale_exception_order_restrictions_bl/) | 20.0.1.5.1 |  | Sales orders that follow the customer's form: exception rules, locked confirmed orders and no cancelling of what was delivered or invoiced.
+[account_interests_fiscal_position_bl](account_interests_fiscal_position_bl/) | 20.0.1.1.1 |  | Interest notes with the fiscal position of the overdue invoices and customer texts
+[sale_exception_order_restrictions_bl](sale_exception_order_restrictions_bl/) | 20.0.1.5.1 |  | Sales order restrictions as sale exception rules
 
 [//]: # (end addons)
 

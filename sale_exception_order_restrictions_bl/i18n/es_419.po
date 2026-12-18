@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 19:20+0000\n"
-"PO-Revision-Date: 2026-12-12 19:20+0000\n"
+"POT-Creation-Date: 2026-12-18 15:51+0000\n"
+"PO-Revision-Date: 2026-12-18 15:51+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -112,12 +112,12 @@ msgid ""
 "Authors\n"
 "-------\n"
 "\n"
-"* Base Lógica\n"
+"* MYTOS\n"
 "\n"
 "Contributors\n"
 "------------\n"
 "\n"
-"- `Base Lógica <https://baselogica.com>`__\n"
+"- `MYTOS <https://baselogica.com>`__\n"
 "\n"
 "Maintainers\n"
 "-----------\n"
@@ -137,37 +137,49 @@ msgstr ""
 #. module: sale_exception_order_restrictions_bl
 #: model:exception.rule,description:sale_exception_order_restrictions_bl.exception_rule_fractional_quantity
 msgid ""
-"A line has goods counted in units with decimals, like 1.5 units: they are sold whole. Fix the quantity of the line and confirm; this exception is not ignored."
+"A line has goods counted in units with decimals, like 1.5 units: they are "
+"sold whole. Fix the quantity of the line and confirm; this exception is not "
+"ignored."
 msgstr ""
-"Un renglón tiene mercadería que se cuenta por unidades con decimales, como 1,5 unidades: se vende entera. Corregí la cantidad del renglón y confirmá; esta excepción no se ignora."
+"Un renglón tiene mercadería que se cuenta por unidades con decimales, como "
+"1,5 unidades: se vende entera. Corregí la cantidad del renglón y confirmá; "
+"esta excepción no se ignora."
 
 #. module: sale_exception_order_restrictions_bl
 #: model_terms:ir.ui.view,arch_db:sale_exception_order_restrictions_bl.view_order_form
 msgid ""
-"Brings today's prices, with the same recalculation as changing the pricelist, and a new expiration date."
+"Brings today's prices, with the same recalculation as changing the "
+"pricelist, and a new expiration date."
 msgstr ""
-"Trae los precios de hoy, con el mismo cálculo que al cambiar la lista de precios, y un vencimiento nuevo."
+"Trae los precios de hoy, con el mismo cálculo que al cambiar la lista de "
+"precios, y un vencimiento nuevo."
 
 #. module: sale_exception_order_restrictions_bl
 #: model:exception.rule,description:sale_exception_order_restrictions_bl.exception_rule_form_delivery_method
 msgid ""
-"Choose the delivery method in the Sales & Purchase tab of the delivery address or of its company, and confirm."
+"Choose the delivery method in the Sales & Purchase tab of the delivery "
+"address or of its company, and confirm."
 msgstr ""
-"Elegí el método de entrega en la pestaña Ventas y compras de la dirección de entrega o de su empresa, y confirmá."
+"Elegí el método de entrega en la pestaña Ventas y compras de la dirección de"
+" entrega o de su empresa, y confirmá."
 
 #. module: sale_exception_order_restrictions_bl
 #: model:exception.rule,description:sale_exception_order_restrictions_bl.exception_rule_customer_industry
 msgid ""
-"Choose the industry in the Sales & Purchase tab of the customer's company, and confirm."
+"Choose the industry in the Sales & Purchase tab of the customer's company, "
+"and confirm."
 msgstr ""
-"Elegí la industria en la pestaña Ventas y compras de la empresa del cliente, y confirmá."
+"Elegí la industria en la pestaña Ventas y compras de la empresa del cliente,"
+" y confirmá."
 
 #. module: sale_exception_order_restrictions_bl
 #: model:exception.rule,description:sale_exception_order_restrictions_bl.exception_rule_customer_salesperson
 msgid ""
-"Choose the salesperson in the Sales & Purchase tab of the customer or of its company, and confirm."
+"Choose the salesperson in the Sales & Purchase tab of the customer or of its"
+" company, and confirm."
 msgstr ""
-"Elegí el vendedor en la pestaña Ventas y compras del cliente o de su empresa, y confirmá."
+"Elegí el vendedor en la pestaña Ventas y compras del cliente o de su "
+"empresa, y confirmá."
 
 #. module: sale_exception_order_restrictions_bl
 #. odoo-python
@@ -229,9 +241,11 @@ msgstr "Cotización vencida"
 #. module: sale_exception_order_restrictions_bl
 #: model:exception.rule,description:sale_exception_order_restrictions_bl.exception_rule_delivery_address
 msgid ""
-"Fill in the street and the city in the contact of the delivery address, and confirm."
+"Fill in the street and the city in the contact of the delivery address, and "
+"confirm."
 msgstr ""
-"Completá la calle y la ciudad en el contacto de la dirección de entrega, y confirmá."
+"Completá la calle y la ciudad en el contacto de la dirección de entrega, y "
+"confirmá."
 
 #. module: sale_exception_order_restrictions_bl
 #: model:exception.rule,name:sale_exception_order_restrictions_bl.exception_rule_form_delivery_method
@@ -297,9 +311,13 @@ msgstr "Términos de pago distintos de la ficha"
 #. odoo-python
 #: code:addons/sale_exception_order_restrictions_bl/models/sale_order.py:0
 msgid ""
-"Prices updated to today with the pricelist (manual prices and discounts were replaced): the total went from %(before)s to %(after)s; the quotation is valid until %(validity)s."
+"Prices updated to today with the pricelist (manual prices and discounts were"
+" replaced): the total went from %(before)s to %(after)s; the quotation is "
+"valid until %(validity)s."
 msgstr ""
-"Precios actualizados a hoy con la lista de precios (se reemplazaron los precios y descuentos puestos a mano): el total pasó de %(before)s a %(after)s; la cotización vence el %(validity)s."
+"Precios actualizados a hoy con la lista de precios (se reemplazaron los "
+"precios y descuentos puestos a mano): el total pasó de %(before)s a "
+"%(after)s; la cotización vence el %(validity)s."
 
 #. module: sale_exception_order_restrictions_bl
 #: model:ir.model.fields,field_description:sale_exception_order_restrictions_bl.field_res_partner__bl_purchase_order_required
@@ -336,16 +354,22 @@ msgstr "Restricciones del pedido de venta como reglas de excepción"
 #. module: sale_exception_order_restrictions_bl
 #: model:ir.model.fields,help:sale_exception_order_restrictions_bl.field_delivery_carrier__bl_customer_collects
 msgid ""
-"The customer collects the goods (a pickup): an order may use this method although its delivery address has another one."
+"The customer collects the goods (a pickup): an order may use this method "
+"although its delivery address has another one."
 msgstr ""
-"El cliente retira la mercadería (un retiro): un pedido puede usar este método aunque su dirección de entrega tenga otro."
+"El cliente retira la mercadería (un retiro): un pedido puede usar este "
+"método aunque su dirección de entrega tenga otro."
 
 #. module: sale_exception_order_restrictions_bl
 #: model:exception.rule,description:sale_exception_order_restrictions_bl.exception_rule_purchase_order
 msgid ""
-"The customer requires its purchase order: write its number in Customer Reference. If it arrives later, a Sales administrator ignores the exceptions."
+"The customer requires its purchase order: write its number in Customer "
+"Reference. If it arrives later, a Sales administrator ignores the "
+"exceptions."
 msgstr ""
-"El cliente exige su orden de compra: escribí su número en Referencia del cliente. Si llega después, un administrador de Ventas ignora las excepciones."
+"El cliente exige su orden de compra: escribí su número en Referencia del "
+"cliente. Si llega después, un administrador de Ventas ignora las "
+"excepciones."
 
 #. module: sale_exception_order_restrictions_bl
 #: model:exception.rule,description:sale_exception_order_restrictions_bl.exception_rule_missing_delivery_method
@@ -355,38 +379,62 @@ msgstr "La orden lleva mercadería: elegí su método de entrega."
 #. module: sale_exception_order_restrictions_bl
 #: model:exception.rule,description:sale_exception_order_restrictions_bl.exception_rule_delivery_method
 msgid ""
-"The order has another delivery method than its delivery address or its parent company. If it is only for this order, a Sales administrator ignores the exceptions; if the customer changed, fix the delivery method of the address."
+"The order has another delivery method than its delivery address or its "
+"parent company. If it is only for this order, a Sales administrator ignores "
+"the exceptions; if the customer changed, fix the delivery method of the "
+"address."
 msgstr ""
-"La orden tiene otro método de entrega que su dirección de entrega o su casa matriz. Si es solo por esta orden, un administrador de Ventas ignora las excepciones; si el cliente cambió, corregí el método de entrega de la dirección."
+"La orden tiene otro método de entrega que su dirección de entrega o su casa "
+"matriz. Si es solo por esta orden, un administrador de Ventas ignora las "
+"excepciones; si el cliente cambió, corregí el método de entrega de la "
+"dirección."
 
 #. module: sale_exception_order_restrictions_bl
 #: model:exception.rule,description:sale_exception_order_restrictions_bl.exception_rule_payment_term
 msgid ""
-"The order has other payment terms than the customer's form. If it is only for this order, a Sales administrator ignores the exceptions; if the customer changed, fix their form."
+"The order has other payment terms than the customer's form. If it is only "
+"for this order, a Sales administrator ignores the exceptions; if the "
+"customer changed, fix their form."
 msgstr ""
-"La orden tiene otros términos de pago que la ficha del cliente. Si es solo por esta orden, un administrador de Ventas ignora las excepciones; si el cliente cambió, corregí su ficha."
+"La orden tiene otros términos de pago que la ficha del cliente. Si es solo "
+"por esta orden, un administrador de Ventas ignora las excepciones; si el "
+"cliente cambió, corregí su ficha."
 
 #. module: sale_exception_order_restrictions_bl
 #: model:ir.model.fields,help:sale_exception_order_restrictions_bl.field_res_partner__bl_purchase_order_required
 #: model:ir.model.fields,help:sale_exception_order_restrictions_bl.field_res_users__bl_purchase_order_required
 msgid ""
-"The order is not confirmed without the Customer Reference: the number of the customer's purchase order."
+"The order is not confirmed without the Customer Reference: the number of the"
+" customer's purchase order."
 msgstr ""
-"La orden no se confirma sin la Referencia del cliente: el número de la orden de compra del cliente."
+"La orden no se confirma sin la Referencia del cliente: el número de la orden"
+" de compra del cliente."
 
 #. module: sale_exception_order_restrictions_bl
 #: model:exception.rule,description:sale_exception_order_restrictions_bl.exception_rule_credit_limit
 msgid ""
-"The order takes the customer over its credit limit, as the quotation warns. If the payment is on its way or the order is approved, a Sales administrator ignores the exceptions; if the limit changed, fix it in the customer's form."
+"The order takes the customer over its credit limit, as the quotation warns. "
+"If the payment is on its way or the order is approved, a Sales administrator"
+" ignores the exceptions; if the limit changed, fix it in the customer's "
+"form."
 msgstr ""
-"La orden lleva al cliente por encima de su límite de crédito, como avisa la cotización. Si el pago está en camino o la orden está aprobada, un administrador de Ventas ignora las excepciones; si el límite cambió, corregilo en la ficha del cliente."
+"La orden lleva al cliente por encima de su límite de crédito, como avisa la "
+"cotización. Si el pago está en camino o la orden está aprobada, un "
+"administrador de Ventas ignora las excepciones; si el límite cambió, "
+"corregilo en la ficha del cliente."
 
 #. module: sale_exception_order_restrictions_bl
 #: model:exception.rule,description:sale_exception_order_restrictions_bl.exception_rule_expired_quotation
 msgid ""
-"The quotation is past its expiration date and its prices may no longer hold: press \"Update Prices\" to bring today's prices and a new expiration date. If the customer keeps the quoted prices, a Sales administrator ignores the exceptions."
+"The quotation is past its expiration date and its prices may no longer hold:"
+" press \"Update Prices\" to bring today's prices and a new expiration date. "
+"If the customer keeps the quoted prices, a Sales administrator ignores the "
+"exceptions."
 msgstr ""
-"La cotización pasó su fecha de vencimiento y sus precios pueden no ser los de hoy: tocá \"Actualizar precios\" para traer los precios de hoy y un vencimiento nuevo. Si al cliente se le mantienen los precios cotizados, un administrador de Ventas ignora las excepciones."
+"La cotización pasó su fecha de vencimiento y sus precios pueden no ser los "
+"de hoy: tocá \"Actualizar precios\" para traer los precios de hoy y un "
+"vencimiento nuevo. Si al cliente se le mantienen los precios cotizados, un "
+"administrador de Ventas ignora las excepciones."
 
 #. module: sale_exception_order_restrictions_bl
 #: model_terms:ir.ui.view,arch_db:sale_exception_order_restrictions_bl.view_order_form
@@ -408,9 +456,13 @@ msgstr "Orden urgente"
 #. odoo-python
 #: code:addons/sale_exception_order_restrictions_bl/models/sale_order.py:0
 msgid ""
-"With quantities delivered or invoiced, the order is not cancelled: %(orders)s. Return what was delivered and create the credit note of what was invoiced; then it can be cancelled."
+"With quantities delivered or invoiced, the order is not cancelled: "
+"%(orders)s. Return what was delivered and create the credit note of what was"
+" invoiced; then it can be cancelled."
 msgstr ""
-"Con cantidades entregadas o facturadas, la orden no se cancela: %(orders)s. Devolvé lo entregado y hacé la nota de crédito de lo facturado; después, se puede cancelar."
+"Con cantidades entregadas o facturadas, la orden no se cancela: %(orders)s. "
+"Devolvé lo entregado y hacé la nota de crédito de lo facturado; después, se "
+"puede cancelar."
 
 #. module: sale_exception_order_restrictions_bl
 #. odoo-python

@@ -4,7 +4,7 @@
 
 <!-- /!\ do not modify above this line -->
 
-Odoo modules by Base Lógica that extend open modules of the Odoo community.
+Odoo modules by MYTOS that extend open modules of the Odoo community.
 
 <!-- /!\ do not modify below this line -->
 
@@ -30,4 +30,4 @@ This repository and every module in it are licensed under [AGPL-3.0](LICENSE), a
 modules they extend.
 
 ----
-[Base Lógica](https://baselogica.com) implements and hosts Odoo Enterprise, grateful to share these modules with the Odoo community.
+[MYTOS](https://baselogica.com) implements and hosts Odoo Enterprise, grateful to share these modules with the Odoo community.

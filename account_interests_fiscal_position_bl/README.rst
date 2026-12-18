@@ -71,12 +71,12 @@ Credits
 Authors
 -------
 
-* Base Lógica
+* MYTOS
 
 Contributors
 ------------
 
-- `Base Lógica <https://baselogica.com>`__
+- `MYTOS <https://baselogica.com>`__
 
 Maintainers
 -----------

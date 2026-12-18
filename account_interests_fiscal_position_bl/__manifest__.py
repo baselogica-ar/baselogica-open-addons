@@ -7,7 +7,7 @@
     "customer texts",
     "version": "20.0.1.1.1",
     "category": "Accounting/Accounting",
-    "author": "Base Lógica",
+    "author": "MYTOS",
     "website": "https://github.com/baselogica-ar/baselogica-open-addons",
     "license": "AGPL-3",
     "development_status": "Beta",

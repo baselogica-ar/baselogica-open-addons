@@ -14,11 +14,11 @@ github_enforce_dev_status_compatibility: true
 include_wkhtmltopdf: false
 odoo_test_flavor: Odoo
 odoo_version: 20.0
-org_name: Base Lógica
+org_name: MYTOS
 org_slug: baselogica-ar
 postgres_image: ''
 rebel_module_groups: []
-repo_description: Odoo modules by Base Lógica that extend open modules of the Odoo
+repo_description: Odoo modules by MYTOS that extend open modules of the Odoo
     community.
 repo_name: baselogica-open-addons
 repo_slug: baselogica-open-addons

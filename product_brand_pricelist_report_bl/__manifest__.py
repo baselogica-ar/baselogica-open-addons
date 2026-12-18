@@ -5,7 +5,7 @@
     "summary": "Product brand column in the pricelist report",
     "version": "20.0.1.0.0",
     "category": "Sales/Sales",
-    "author": "Base Lógica",
+    "author": "MYTOS",
     "website": "https://github.com/baselogica-ar/baselogica-open-addons",
     "license": "AGPL-3",
     "development_status": "Beta",

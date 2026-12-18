@@ -5,7 +5,7 @@
     "summary": "Sales order restrictions as sale exception rules",
     "version": "20.0.1.5.1",
     "category": "Sales/Sales",
-    "author": "Base Lógica",
+    "author": "MYTOS",
     "website": "https://github.com/baselogica-ar/baselogica-open-addons",
     "license": "AGPL-3",
     "development_status": "Beta",
